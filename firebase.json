@@ -1,0 +1,26 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "function": "profeMarceChat"
+      }
+    ]
+  },
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs20", 
+    "serviceAccount": "370705174358-compute@developer.gserviceaccount.com"
+  }
+
+
+  
+}
+

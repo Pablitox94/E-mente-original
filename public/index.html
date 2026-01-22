@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EstadísticaMente</title>
+  <meta property="og:title" content="EstadísticaMente" />
+  <meta property="og:description" content="Pensar con datos, decidir con criterio. Aplicación interactiva para trabajar estadísticas." />
+  <meta property="og:image" content="https://estadisticamente-mate.web.app/img/profemarce.png" />
+  <meta property="og:url" content="https://estadisticamente-mate.web.app" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EstadísticaMente" />
+  <meta name="twitter:description" content="Pensar con datos, decidir con criterio. Aplicación interactiva para trabajar estadísticas." />
+  <meta name="twitter:image" content="https://estadisticamente-mate.web.app/img/profemarce.png" />    
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="img/profemarce.png">
+  <script src="https://cdn.userway.org/widget.js" data-account="JAb9AmobGi"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="download.js"></script>
+  <script src="voz.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@2.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      startup: {
+        typeset: false 
+      }
+    };
+  </script>
+  
+
+</head>
+<body>
+
+  <header>
+    <div class="logo-titulo">
+      <img src="img/profemarce.png" alt="Logo Profe Marce" class="logo-profe">
+      <div class="titulo-texto">
+        <h1>EstadísticaMente</h1>
+        <h2>Pensar con datos, decidir con criterio</h2>
+      </div>
+    </div>
+  </header>
+
+<section id="instructions" class="instructions-section">
+  <h2>🧩 ¿Cómo utilizar esta herramienta?</h2>
+  <div class="instructions-columns">
+    <ul class="instructions-column">
+      <li>
+        <div class="step-header">
+          <span class="step-number">1</span>
+          <span class="step-text">Escribe tus datos</span>
+        </div>
+        <div class="step-detail">(En el cuadro de texto.)</div>
+      </li>
+      <li>
+        <div class="step-header">
+          <span class="step-number">2</span>
+          <span class="step-text">Elige el tipo de variable</span>
+        </div>
+        <div class="step-detail">(cualitativa o cuantitativa).</div>
+      </li>
+      <li>
+        <div class="step-header">
+          <span class="step-number">3</span>
+          <span class="step-text">Elige el tipo de tabla</span>
+        </div>
+        <div class="step-detail">(simple o agrupada).</div>
+      </li>
+      <li>
+        <div class="step-header">
+          <span class="step-number">4</span>
+          <span class="step-text">Elige el tipo de gráfico</span>
+        </div>
+        <div class="step-detail">(barras, sectores, etc.).</div>
+      </li>
+    </ul>
+    <ul class="instructions-column">
+      <li>
+        <div class="step-header">
+          <span class="step-number">5</span>
+          <span class="step-text">Haz clic en "Generar"</span>
+        </div>
+        <div class="step-detail">(para ver la tabla y el gráfico).</div>
+      </li>
+      <li>
+        <div class="step-header">
+          <span class="step-number">6</span>
+          <span class="step-text">Opcional: Cargar datos por voz</span>
+        </div>
+        <div class="step-detail">(Di la palabra "números" para cargar datos cuantitativos o la palabra "palabras" para cargar datos cualitativos.
+          Para detener di "Listo", "Parar" o "Detener").</div>
+      </li>
+      <li>
+        <div class="step-header">
+          <span class="step-number">7</span>
+          <span class="step-text">Opcional: Escucha los resultados</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+  <div class="instructions-buttons">
+    <button id="read-instructions-btn">🔊 Escuchar Indicaciones<img src="pictogramas/escuchar.png" alt="Escuchar" class="icono-picto"></button>
+    <button id="stop-instructions-btn" class="secondary-btn">⏹ Detener</button>
+  </div>  
+
+  <main>
+  
+   
+    <section class="input-section">
+      <label for="data-input">
+        📝 Ingresa tus datos (separados por comas o espacios):</label>
+      <textarea id="data-input" placeholder="Ej: 5, 7, 8, 10, 12"></textarea>
+      <small class="ayuda-datos">
+        Puedes ingresar datos <strong>cuantitativos</strong> (números) o <strong>cualitativos</strong> (palabras).<br>
+        Usa <strong>comas</strong> o <strong>espacios</strong> para separar cada dato.<br>
+        Para números decimales, utiliza el <strong>punto</strong> como separador (Ej: <code>3.5</code>).
+      </small>
+      
+      <div class="options">
+        <div class="option">
+          <label for="variable-type">Tipo de variable:</label>
+          <select id="variable-type">
+            <option value="quantitative">Cuantitativa</option>
+            <option value="qualitative">Cualitativa</option>
+          </select>
+        </div>
+
+        <div class="option">
+          <label for="table-type">Tipo de tabla:</label>
+          <select id="table-type">
+            <option value="simple">Simple</option>
+            <option value="grouped">Agrupada</option>
+          </select>
+        </div>
+
+        <div id="interval-count-wrapper" class="option" style="display: none;">
+          <label for="interval-count">Cantidad de intervalos (opcional):</label>
+          <input type="number" id="interval-count" min="2" max="20" placeholder="Automático (Sturges)" />
+          <small class="ayuda-intervalos">
+            Este campo es opcional.<br>
+            Si no se especifica una cantidad, se usará automáticamente la <strong>Regla de Sturges</strong> para calcular los intervalos adecuados.
+          </small>
+        </div>
+
+        <div class="option">
+          <label for="chart-type">Tipo de gráfico:</label>
+          <select id="chart-type">
+            <option value="bar">Gráfico de Barras</option>
+            <option value="histogram">Histograma</option>
+            <option value="line">Polígono de Frecuencia</option>
+            <option value="pie">Gráfico de Sectores</option>
+          </select>
+        </div>
+      </div>    
+
+      <div class="buttons">
+        <button id="voice-btn">🎤 Cargar datos por voz <img src="pictogramas/voz.png" alt="Voz" class="icono-picto"></button>
+        <button id="stop-voice-btn" class="secondary-btn" style="display: none;">⏹ Detener audio</button>
+        <button id="generate-btn">Generar Tabla y Gráfico <img src="pictogramas/grafico.png" alt="Gráfico" class="icono-picto"></button>
+      
+      </div>
+    </section>
+
+  
+    <section id="results-section">
+
+<div class="chart-container">
+  <h2>📊 Gráfico</h2>
+  <canvas id="chart-canvas" style="display: none;"></canvas>
+  <div id="pictograma-container" style="display: none;"></div>
+</div>
+      
+    </section>
+  </div>
+    
+<div class="results-container">
+        <h2>📊 Resultados y Medidas</h2>
+        <button id="read-results-btn">🔊 Escuchar Resultados <img src="pictogramas/escuchar1.png" alt="Escuchar" class="icono-picto"></button>
+        <button id="stop-results-btn" class="secondary-btn">⏹ Detener</button>
+  </div>
+
+</div>
+        <div id="table-container"></div>
+
+        <p style="margin-top: 16px; font-style: italic; color: #333; padding: 0 10px;">
+          📌 <strong>Nota:</strong> La <strong>frecuencia relativa</strong> (<em>f<sub>r</sub></em>) es la proporción de veces que ocurre un valor o intervalo con respecto al total de observaciones.<br>
+          En experimentos aleatorios repetidos un gran número de veces bajo las mismas condiciones (ensayos independientes), la frecuencia relativa tiende a estabilizarse y puede emplearse como una <strong>estimación de la probabilidad</strong> de ese resultado.
+        </p>
+<div class="botones-container">
+
+  <a 
+    href="https://drive.google.com/file/d/1d3nYAlVQwD5HM8uYvnlWePTK6rpmEup4/view" 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    class="boton-descarga"
+  >
+    <button class="boton-teoria">
+      Ver Teoría de Estadística
+      <img src="pictogramas/texto.png" alt="texto" class="icono-boton"/>
+      <img src="pictogramas/grafico.png" alt="grafico" class="icono-boton"/>
+    </button>
+  </a>
+  <button id="download-pdf-btn" class="boton-estadistica">
+    Descargar Resultados
+    <img src="pictogramas/descargar.png" alt="descarga" class="icono-boton"/>
+    <img src="pictogramas/resultado.png" alt="resultado" class="icono-boton"/>
+    
+  </button>
+</div>
+        <div id="statistics-container"></div>
+        <div class="position-measures">
+  <h3>📌 Calcular posición específica:</h3>
+  <div class="measure-selector">
+    <select id="measure-type">
+      <option value="percentile">Percentil</option>
+      <option value="decile">Decil</option>
+      <option value="quartile">Cuartil</option>
+    </select>
+    <input type="number" id="measure-value" min="1" max="100" value="50">
+  </div>
+  <div class="measure-button">
+    <button id="calculate-position" class="boton-estadistica fucsia">
+      <img src="pictogramas/calcular.png" alt="Calcular" class="icono-boton" />
+      Calcular
+    </button>
+  </div>
+  <div id="position-result"></div>
+</div>
+
+</div>
+
+</main>
+
+<img src="img/profemarce.png" alt="Profe Marce" id="profe-marce-avatar">
+<img src="img/flecharoja.png" alt="Flecha señalando el chat" id="chat-arrow">
+<div id="chat-fab" onclick="toggleChat()">❓</div>
+
+<div id="chat-window" class="hidden">
+  <div class="chat-header">
+    <img src="img/profemarce.png" alt="Avatar Profe Marce" class="chat-avatar">
+    Preguntale a la profe Marce
+    <button id="close-chat" class="close-chat-btn">✖</button>
+  </div>
+  <div id="chat-messages" class="chat-box"></div>
+
+  <form id="chat-form">
+    <input type="text" id="chat-input" placeholder="Escribí tu duda..." />
+    <button id="chat-send-btn" class="boton-enviar">
+      <img src="pictogramas/enviar.png" alt="Enviar" class="icono-boton"/>
+      Enviar
+    </button>
+  </form>
+</div>
+<script>
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise().catch((err) =>
+      console.error("MathJax error:", err)
+    );
+  }
+</script>
+
+<section id="formulario-feedback" class="instructions-section">
+  <h2>👩‍🏫 ¿Usaste esta app web en el aula?</h2>
+  <div style="background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    <div style="text-align: center;">
+      <img src="img/profemarce.png" alt="Profe Marce" style="max-width: 100px; margin: 10px auto;" />
+      <p style="font-size: 15px; color: #555;">
+        La profe Marce está trabajando para mejorar esta herramienta educativa.<br>
+        Si la usaste con tus estudiantes, nos encantaría conocer tu experiencia.
+      </p>
+    </div>
+    <form id="form-feedback" style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+      <input type="text" name="nombre-docente" placeholder="Tu nombre (opcional)" style="padding: 10px;" />
+      <input type="text" name="grupo" placeholder="Año / grupo con el que trabajaste" style="padding: 10px;" />
+      <textarea name="actividad" rows="3" placeholder="¿Qué actividad realizaste?" style="padding: 10px;"></textarea>
+      <textarea name="sugerencias" rows="3" placeholder="¿Qué sugerencias tenés?" style="padding: 10px;"></textarea>
+      <button type="submit" class="boton-feedback">Enviar feedback</button>
+    </form>
+  </div>
+</section>
+
+<section id="formulario-soporte" class="instructions-section">
+  <h2>🧑‍💻 Soporte Técnico</h2>
+  <div style="background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    <div style="text-align: center;">
+      <img src="img/profepablo.png" alt="Profe Pablo" style="max-width: 100px; margin: 10px auto;" />
+      <p style="font-size: 15px; color: #555;">
+        El profe Pablo se encarga del soporte técnico.<br>
+        Si algo no funciona bien o tenés dudas sobre el uso de la página,<br>
+        podés enviar un mail a <a href="mailto:profepabloestadisticamente@gmail.com">profepabloestadisticamente@gmail.com</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  function showFeedback(title, text, icon) {
+    let backgroundColor = '#4361ee';
+    if (icon === 'success') backgroundColor = '#4caf50';
+    else if (icon === 'error') backgroundColor = '#f44336';
+
+    Swal.fire({
+      title: title,
+      text: text,
+      icon: icon,
+      background: backgroundColor,
+      color: '#fff',
+      timer: 3000,
+      timerProgressBar: true,
+      showConfirmButton: false,
+      customClass: {
+        popup: 'popup-style-custom'
+      }
+    });
+  }
+</script>
+
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyARtTPmddxAoRQcszi-IaPwR_3nvIehtcQ",
+    authDomain: "estadisticamente-mate.firebaseapp.com",
+    projectId: "estadisticamente-mate",
+    storageBucket: "estadisticamente-mate.appspot.com",
+    messagingSenderId: "75640848525",
+    appId: "1:75640848525:web:e9c12802bcc7d7b828a2c4",
+    measurementId: "G-TVNKXYLZ5X"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const formFeedback = document.getElementById('form-feedback');
+
+  formFeedback.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nombreDocente = formFeedback['nombre-docente'].value;
+    const grupo = formFeedback.grupo.value;
+    const actividad = formFeedback.actividad.value;
+    const sugerencias = formFeedback.sugerencias.value;
+
+    try {
+      await addDoc(collection(db, "feedbackEducativo"), {
+        nombreDocente,
+        grupo,
+        actividad,
+        sugerencias,
+        timestamp: new Date()
+      });
+
+      showFeedback("✅ Feedback enviado", "Gracias por compartir tu experiencia con la Profe Marce.", "success");
+      formFeedback.reset();
+    } catch (error) {
+      showFeedback("❌ Error", "No se pudo enviar el feedback. Revisá tu conexión o intentá de nuevo.", "error");
+      console.error(error);
+    }
+  });
+</script>
+
+
+
+
+<footer style="text-align: left; padding: 20px; background-color: #4361ee;">
+  <p style="margin-bottom: 10px;">
+🧠 EstadísticaMente es una herramienta educativa desarrollada por, Marcela Balzarelli y Pablo Barchiesi, comprometidos con la enseñanza de la estadística y la tecnología inclusiva.
+<br>
+🚫 No recibimos financiamiento de ninguna entidad pública ni privada.
+<br>
+💚 Si querés apoyar el proyecto, invitame un cafecito ☕ para ayudarnos a mantenerlo y seguir mejorándolo.  </p>
+<br>
+  <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+    
+    <a href="https://link.mercadopago.com.ar/estadisticamente" target="_blank">
+      <button style="background-color: #009ee3; color: white; padding: 10px 16px; border: none; border-radius: 5px; cursor: pointer;">
+        ☕ Mercado Pago
+      </button>
+    </a>
+
+    <a href="https://www.paypal.com/donate/?hosted_button_id=R9TS9JUDAZZSW" target="_blank">
+      <button style="background-color: #ffc439; color: black; padding: 10px 16px; border: none; border-radius: 5px; cursor: pointer;">
+        ☕ PayPal
+      </button>
+    </a>
+    <br>
+
+  </div>
+
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="dispersioncaja.js"></script>
+  <script src="statistics.js"></script>
+  <script src="frequencies.js"></script>
+  <script src="charts.js"></script>
+  <script src="chatbot.js"></script>
+  <script src="script.js"></script>
+
+  
+</body>
+</html>
